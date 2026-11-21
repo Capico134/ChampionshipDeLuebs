@@ -462,6 +462,9 @@ class HtmlExporter:
                         ts = m.get("timestamp", "")
                         uhrzeit = ts.split(" ")[1][:5] if (ts and " " in ts) else "--:--"
 
+                    # ---> BUGFIX: Programm Name für die KO-Phase holen! <---
+                    prog_name = m.get("programm_name", "-")
+
                     treffer = f"<span class='hl-target p1-hl'>{m.get('base1', 0)}</span> : <span class='hl-target p2-hl'>{m.get('base2', 0)}</span>"
                     gesamt = f"<span class='hl-target p1-hl'>{m.get('total1', 0):.2f}</span> : <span class='hl-target p2-hl'>{m.get('total2', 0):.2f}</span>"
                     
